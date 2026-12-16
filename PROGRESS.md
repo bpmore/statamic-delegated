@@ -1322,3 +1322,10 @@ bpmore/statamic-delegated` failed there (pin `<6.34.0`). DECISIONS.md steps 1 to
    - 6.34 asset container actions route: assets are out of scope.
 5. Matrix 6.31 to 6.38, pin `>=6.31.0 <6.39.0`, lock at 6.38.0 (`-W` moved 58 transitive
    packages, the same set the per-minor runs used), DECISIONS.md rows, README, CHANGELOG 1.0.2.
+
+### CI could not install the older minors (2026-12-16)
+
+The scheduled run on 2026-12-15 failed on 6.31 to 6.43. Composer refuses versions with
+security advisories, and Statamic's December advisories cover every release before 6.44.3.
+On those minors the suite never ran. The `tests` job now sets `COMPOSER_NO_BLOCKING=1` on its install
+step only. No addon code, pin or matrix change.

@@ -36,7 +36,14 @@ jobs:
 
       # Resolve each leg within the declared range without rewriting the manifest.
       # Unlock Eloquent too: 5.14 requires Statamic 6.44 or newer.
+      #
+      # Composer refuses versions with security advisories, and every minor here
+      # except the newest has some. Blocking is off for this step only, so the
+      # suite can still run on the minors the pin promises. Nothing installed
+      # here is kept or deployed; the other jobs keep the block.
       - name: Install dependencies at Statamic ${{ matrix.statamic }}
+        env:
+          COMPOSER_NO_BLOCKING: '1'
         run: composer update "statamic/cms:~${{ matrix.statamic }}.0" statamic/eloquent-driver --with-all-dependencies --prefer-dist --no-interaction --no-progress
 
       # Building against anything but the leg's minor would be building the
