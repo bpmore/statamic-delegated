@@ -56,6 +56,11 @@ when a new minor appears, in this order:
 A minor that cannot be made to pass is not added; the pin stays where it is
 and the README's requirement line says so.
 
+Composer refuses to install versions with security advisories. The `tests` job
+turns that off with `COMPOSER_NO_BLOCKING=1`, for its install step only, so the
+older minors in the pin can still be tested. Use the same variable to install
+one locally. It is for testing: a site should run a release with no advisories.
+
 ## Decisions
 
 Dated, in the order they were made. The reasoning in full is under the same
